@@ -217,6 +217,7 @@ function frame(now){
     prev=cur; showCard(prev); cardUntil=BELL_AT-2000;
     if(prev.match.winner){ arena.setMode('idle'); arena.setFraming('betting'); arena.setResultPose(prev.match.winner); } else arena.reset();
     track('battle_end',{score:prev.teethWon,won:prev.teethWon>0,extra:{picks:Object.values(prev.picks).filter(Boolean).length}});
+    if(window.vgShare) vgShare(prev.teethWon>0?'Wallop: my picks won '+prev.teethWon+' teeth this round.':'Wallop: called the round wrong. Can you do better?');
     sync(false);
     if(!account && !me.signupSeen){ me.signupSeen=true; save(); setTimeout(()=>openSheet('#signup'),900); }
     startBattle(minute);
